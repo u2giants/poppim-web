@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Save, View, Workflow } from 'lucide-react'
+import { ExternalLink, Save, Sparkles, View, Workflow } from 'lucide-react'
 import { useAuth } from '@/auth/auth'
 import { useAppState } from '@/lib/appState'
 import type { PmSavedView, PmWorkflowTemplate } from '@/lib/types'
@@ -107,6 +107,30 @@ export function SettingsPage() {
           Reference-data editing is intentionally not exposed in this frontend yet. These records live in Supabase and need role-aware forms before they become safe production workflows here.
         </p>
       </div>
+
+      <section className="mb-7 rounded-xl border p-4" style={{ borderColor: '#EAEEF5', background: '#fff' }}>
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h3 className="flex items-center gap-2 text-[15px] font-bold" style={{ color: '#1B2840' }}>
+              <Sparkles className="size-4" style={{ color: '#0094FF' }} />
+              AI Settings
+            </h3>
+            <p className="mt-1 text-[12.5px]" style={{ color: '#5A6883' }}>
+              JEV activity triage models, model pool allowlist, and provider API keys for PopPIM are managed centrally in the POP Admin Portal.
+            </p>
+          </div>
+          <a
+            href="https://admin.designflow.app/ai-settings?app=poppim"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-semibold text-white"
+            style={{ background: '#0094FF' }}
+          >
+            Manage PopPIM AI Settings
+            <ExternalLink className="size-4" />
+          </a>
+        </div>
+      </section>
 
       <section className="mb-7 rounded-xl border p-4" style={{ borderColor: '#EAEEF5', background: '#fff' }}>
         <div className="flex flex-wrap items-start justify-between gap-3">
