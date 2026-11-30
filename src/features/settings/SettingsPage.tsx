@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react'
-import { ExternalLink, Save, Sparkles, View, Workflow } from 'lucide-react'
+import { Save, Sparkles, Users, View, Workflow } from 'lucide-react'
 import { useAuth } from '@/auth/auth'
 import { useAppState } from '@/lib/appState'
 import type { PmSavedView, PmWorkflowTemplate } from '@/lib/types'
 import { fetchSavedViews, saveCurrentView } from './api'
+import { PopAdminEmbed } from './PopAdminEmbed'
 import { createWorkflowTemplate, fetchWorkflowTemplates } from '@/features/operating/api'
+
+type SettingsTab = 'ai-settings' | 'users-roles' | 'views-templates'
 
 const ADMIN_AREAS = [
   'Retailers and buyers',
@@ -17,6 +20,9 @@ const ADMIN_AREAS = [
 export function SettingsPage() {
   const { user } = useAuth()
   const appState = useAppState()
+  const isAdmin = user?.role?.id === 'administrator' || user?.role?.name === 'administrator'
+  const [selectedTab, setSelectedTab] = useState<SettingsTab | null>(null)
+  const activeTab: SettingsTab = isAdmin ? (selectedTab ?? 'ai-settings') : 'views-templates'
   const [views, setViews] = useState<PmSavedView[]>([])
   const [templates, setTemplates] = useState<PmWorkflowTemplate[]>([])
   const [saving, setSaving] = useState(false)
@@ -99,39 +105,81 @@ export function SettingsPage() {
 
   return (
     <div className="h-full overflow-y-auto px-8 py-7">
-      <div className="mb-7">
+      <div className="mb-5">
         <h2 className="font-extrabold" style={{ fontSize: 21, color: '#1B2840', letterSpacing: '-0.02em' }}>
           Settings
         </h2>
         <p className="mt-1 max-w-3xl text-[13.5px] leading-relaxed" style={{ color: '#5A6883' }}>
-          Reference-data editing is intentionally not exposed in this frontend yet. These records live in Supabase and need role-aware forms before they become safe production workflows here.
+          Manage PopPIM AI models, user roles and app access, saved views, and workflow templates.
         </p>
       </div>
 
-      <section className="mb-7 rounded-xl border p-4" style={{ borderColor: '#EAEEF5', background: '#fff' }}>
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <h3 className="flex items-center gap-2 text-[15px] font-bold" style={{ color: '#1B2840' }}>
-              <Sparkles className="size-4" style={{ color: '#0094FF' }} />
+      <div className="mb-6 flex flex-wrap gap-2 border-b pb-3" style={{ borderColor: '#EAEEF5' }} role="tablist" aria-label="Settings sections">
+        {isAdmin && (
+          <>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'ai-settings'}
+              onClick={() => setSelectedTab('ai-settings')}
+              className="inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-[13px] font-semibold transition"
+              style={
+                activeTab === 'ai-settings'
+                  ? { background: '#0094FF', color: '#fff' }
+                  : { background: '#F6F8FC', color: '#5A6883' }
+              }
+            >
+              <Sparkles className="size-4" />
               AI Settings
-            </h3>
-            <p className="mt-1 text-[12.5px]" style={{ color: '#5A6883' }}>
-              JEV activity triage models, model pool allowlist, and provider API keys for PopPIM are managed centrally in the POP Admin Portal.
-            </p>
-          </div>
-          <a
-            href="https://admin.designflow.app/ai-settings?app=poppim"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-semibold text-white"
-            style={{ background: '#0094FF' }}
-          >
-            Manage PopPIM AI Settings
-            <ExternalLink className="size-4" />
-          </a>
-        </div>
-      </section>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'users-roles'}
+              onClick={() => setSelectedTab('users-roles')}
+              className="inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-[13px] font-semibold transition"
+              style={
+                activeTab === 'users-roles'
+                  ? { background: '#0094FF', color: '#fff' }
+                  : { background: '#F6F8FC', color: '#5A6883' }
+              }
+            >
+              <Users className="size-4" />
+              Users &amp; Roles
+            </button>
+          </>
+        )}
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'views-templates'}
+          onClick={() => setSelectedTab('views-templates')}
+          className="inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-[13px] font-semibold transition"
+          style={
+            activeTab === 'views-templates'
+              ? { background: '#0094FF', color: '#fff' }
+              : { background: '#F6F8FC', color: '#5A6883' }
+          }
+        >
+          <View className="size-4" />
+          Views &amp; Templates
+        </button>
+      </div>
 
+      {isAdmin && activeTab === 'ai-settings' && (
+        <section className="mb-7">
+          <PopAdminEmbed path="/ai-settings" params={{ app: 'poppim' }} title="PopPIM AI Settings" />
+        </section>
+      )}
+
+      {isAdmin && activeTab === 'users-roles' && (
+        <section className="mb-7">
+          <PopAdminEmbed path="/users" params={{ app: 'poppim' }} title="POP Users & Roles" minHeight={640} />
+        </section>
+      )}
+
+      {activeTab === 'views-templates' && (
+        <>
       <section className="mb-7 rounded-xl border p-4" style={{ borderColor: '#EAEEF5', background: '#fff' }}>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
@@ -224,6 +272,8 @@ export function SettingsPage() {
           </div>
         ))}
       </div>
+        </>
+      )}
     </div>
   )
 }
