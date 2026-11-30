@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 import { loadConfig } from '../src/config.mjs';
 import { createServer } from '../src/server.mjs';
+import { createPoppimAiFeatureReader } from '../src/shared-ai-config.mjs';
 
 const repoRoot = resolve(fileURLToPath(new URL('../..', import.meta.url)));
 
@@ -99,4 +100,23 @@ test('TYPESAFE_API_KEY never appears in frontend src/ or .env.example', () => {
     const text = readFileSync(file, 'utf8');
     assert.ok(!text.includes('TYPESAFE_API_KEY'), `TYPESAFE_API_KEY leaked into ${file}`);
   }
+});
+
+test('poppim shared-ai-config caches jev_activity_triage model without service_role', async () => {
+  let calls = 0;
+  const reader = createPoppimAiFeatureReader({
+    loadFeature: async (app, featureKey) => {
+      calls += 1;
+      assert.equal(app, 'poppim');
+      assert.equal(featureKey, 'jev_activity_triage');
+      if (calls === 2) throw new Error('transient failure');
+      return { primary_model: 'google/gemini-3-flash' };
+    },
+  });
+  assert.equal(await reader.getTriageModel(), 'google/gemini-3-flash');
+  assert.equal(await reader.getTriageModel(), 'google/gemini-3-flash');
+  assert.equal(calls, 1);
+  reader.reset();
+  assert.equal(await reader.getTriageModel(), null);
+  assert.equal(calls, 2);
 });
