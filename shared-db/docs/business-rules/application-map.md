@@ -11,6 +11,9 @@ Use this map to find the business topics relevant to the work. It deliberately
 does not divide ownership by application. The same rule applies wherever the
 same business object or process appears.
 
+Any application that follows work across operations, from product idea to
+customer receipt, also reads [`company-operations-and-systems-of-record.md`](company-operations-and-systems-of-record.md).
+
 ## Map by application
 
 | Application or service | Start with these topics |
@@ -28,6 +31,7 @@ same business object or process appears.
 
 | If the work touches... | Read |
 |---|---|
+| Who does an operation (Coldlion as BPO vs POP in-house), or where a product idea, customer selection, costing, packaging approval, QC report or customer receipt is recorded | [`company-operations-and-systems-of-record.md`](company-operations-and-systems-of-record.md) |
 | Customer, potential customer, active customer, contact, department, factory/vendor, Licensor as organization, or ingested email domain | [`customers-contacts-and-organizations.md`](customers-contacts-and-organizations.md) |
 | Which emails are captured into the system, whose mailboxes are ingested, or how email links to a program | [`email-capture-and-program-linkage.md`](email-capture-and-program-linkage.md) |
 | Licensor, Property, Character, Style Guide, Franchise, licensed Asset, source authority, or Active/Inactive licensing status | [`licensing-master-data.md`](licensing-master-data.md) |
@@ -55,7 +59,7 @@ same business object or process appears.
 | Licensing status backwards move, status rollback, Resubmitted status, buyer requested changes after approval, or factory cannot mass-produce as approved | [`product-development-workflow.md`](product-development-workflow.md), section *Licensing status — backwards moves* |
 | Physical sample, inventory, Box, Shipment, custody, Factory visit, remote inventory, QC confirmation, carrier, or tracking number | [`samples-inventory-and-shipping.md`](samples-inventory-and-shipping.md) |
 | Stage lists (Design, Licensing, Sampling, Production, Shipping), who maintains them, stage dependencies or concurrency, conditional stages (re-sampling, re-design, linesheet), production milestone, needed date, Ship Date, Due Date, licensing schedule, Purchase-Order date, or per-SKU production date | [`production-milestones-and-dates.md`](production-milestones-and-dates.md) |
-| HTS code, tariff classification, customs ruling, duty component, Section 301, reciprocal tariff, or classification confidence | [`tariff-and-hts-classification.md`](tariff-and-hts-classification.md) |
+| HTS code, tariff classification, festive articles (Heading 9505), risky-item chat review, customs ruling, duty component, Section 301, reciprocal tariff, or classification confidence | [`tariff-and-hts-classification.md`](tariff-and-hts-classification.md) |
 | Asset, source file, original modified date, file movement, PopSG source, or file-derived business metadata | [`digital-assets-and-file-integrity.md`](digital-assets-and-file-integrity.md) |
 | Asset tags, classification, aliases, tag provenance, folder/filename evidence, manual rejection, or AI tagging | [`digital-asset-classification-and-tags.md`](digital-asset-classification-and-tags.md) |
 
