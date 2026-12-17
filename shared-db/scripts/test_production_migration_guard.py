@@ -361,6 +361,13 @@ class GuardTests(unittest.TestCase):
                 self.assertTrue(paths[successor].is_file())
                 self.assertEqual(parse_allowlist(successor), [successor])
 
+    def test_designflow_wall_links_cannot_use_migration_privileges(self):
+        version = "20261225193300"
+        self.assertEqual(classify_pending_version(version, set(), REPO)["kind"], "retired")
+        for target in KNOWN_MIGRATION_TARGETS:
+            with self.subTest(target=target), self.assertRaises(GuardError):
+                parse_allowlist(version, target=target)
+
     def test_the_block_list_matches_the_governed_retirements(self) -> None:
         # Three kinds, deliberately together. 20260726190000/20260726200000 are the
         # already-applied Master Data pair. 20260729120000 is the third kind:
@@ -391,6 +398,7 @@ class GuardTests(unittest.TestCase):
                 "20261225160610",
                 "20261225161012",
                 "20261225182402",
+                "20261225193300",
                 "20261225163001",
                 "20261225153810",
                 "20261225153910",
@@ -4238,6 +4246,18 @@ class ForeignTargetScopeTest(unittest.TestCase):
     # live production ledger does, so the control reaches the classifier as
     # ordinary pending work rather than `base-absent` for an unrelated reason.
     IN_SCOPE_APPLIED = {"20260816110750", "20260909220101"}
+
+    def test_qc_company_migrations_follow_their_original_tables(self):
+        paths = local_migrations(REPO)
+        for version, base, target in (
+            ("20261225192800", "20261225182200", "designflow-nonprod"),
+            ("20261225192801", "20261225182201", "production"),
+        ):
+            self.assertEqual(classify_pending_version(version, set(), REPO, paths, target)["kind"], "base-absent")
+            self.assertEqual(classify_pending_version(version, {base}, REPO, paths, target)["kind"], "genuinely-pending")
+        for target in ("production", "preview"):
+            with self.assertRaises(GuardError):
+                parse_allowlist("20261225192800", target=target)
 
     def test_2508_exact_sandbox_chain_does_not_hide_shared_pending_work(self):
         paths = local_migrations(REPO)
