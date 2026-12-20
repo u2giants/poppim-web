@@ -59,6 +59,27 @@ Plain restatement:
 - **ColdLion (ERP, transactional system):** includes only customers POP has actually done business with (received POs from or invoiced), plus the operational ship-to and historical records detailed below. Prospects POP has not transacted with will not appear in ColdLion.
 - **CRM (relationship system):** includes ERP customers POP still does business with, plus customers POP is pitching and hopes to do business with. Having CRM customers with no ColdLion record is expected, and having historical or inactive ColdLion accounts outside the active CRM list is also expected.
 
+## Switching a Potential Customer on or off
+
+**Status:** Settled (Albert Hazan, chat, 2026-12-20)
+
+> "is a salesperson or sales assistant allowed to reactivate a potential customer/prospect in CRM? if not give them the ability so you can leave it off until we have genuine interest."
+
+- A Potential Customer stays off, and out of every app's customer picker, until there is genuine interest.
+- Salespeople and sales assistants can switch it on or off in CRM. No administrator is needed.
+- The switch applies only to Potential Customers. It never makes one an Active Customer and never changes an Active Customer or a company marked as not a customer.
+- DesignFlow uses the shared customer list, so a Potential Customer that is on can go on an RFQ (Albert Hazan, 2026-12-20: "DesignFlow should use the shared customer list, so prospects can go on RFQs").
+
+## Sister stores: combined or separate
+
+**Status:** Settled (Albert Hazan, chat, 2026-12-20)
+
+> "Homesense Canada should be separate from TJX. Shoppers World Forman Mills should be combined"
+
+- Shoppers World and Forman Mills are one customer, Forman Mills. Customer rates are kept in the shared customer list, not here.
+- HomeSense Canada is separate from TJX. It belongs to TJX Canada, which also covers Winners (his earlier customer-list decisions, `docs/coldlion-customer-dedupe-review.md`).
+- Every app, including the DesignFlow RFQ customer list, follows this.
+
 ## What the ColdLion customer list is and is not
 
 **Status:** Settled (Albert Hazan, 2026-08-25)
@@ -114,6 +135,24 @@ rules, and do not treat their outliers as a companywide data rule.
 ## Factory status and sign-in lockout
 
 **Settled by Albert Hazan, 2026-12-20:** "the live item and tracking services can read factory status." The live item service and the sample-tracking service may read a Factory's status and its factory contacts' status so that a deactivated Factory is locked out of sign-in and access. This grants read of status only. It does not grant read of factory prices or any other factory data; those follow their own rules (see [Who may see factory prices](rfq-pricing.md#who-may-see-factory-prices)).
+
+## Factories never see each other
+
+**Settled by Albert Hazan, 2026-12-20 (chat):** "no factory should ever see what another factory is doing."
+
+- A factory login may see only its own activity and what POP shares with it. It
+  must never see another factory's notes, quotes, prices, names, files, history
+  or samples.
+- It must not be able to work them out either: no count, id, error message,
+  list of email recipients or export may reveal that another factory exists on
+  the same RFQ, item, sample or order.
+- Two people who work for the same factory are one factory and see the same
+  records.
+- POP staff are not affected. They see every factory's records, with the factory
+  named, within their own limits (see [Who may see factory prices](rfq-pricing.md#who-may-see-factory-prices)).
+- Factory notes on RFQ cells are stored separately for each factory (Albert
+  Hazan, 2026-12-20: "yes, store noted separately"). An older note whose author
+  cannot be proven is shown to POP staff only and is never deleted for that reason.
 
 ## Source authority
 
