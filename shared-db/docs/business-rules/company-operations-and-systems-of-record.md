@@ -147,3 +147,18 @@ happened or that goods passed or failed.
 
 Teams channels are not used at POP: "we don't out anything in Teams Channels".
 This says nothing about other Teams features, such as direct chats.
+
+## At most two lists for any data point
+
+**Status:** Settled (Albert Hazan, chat, 2026-12-20)
+
+> "deduplicate everything. there shouldn't be more than 2 lists for any data point. a coldlion list + 1 add-on list (shared across all enterprise app (oracle, DAM, CRM, PLM, PM) unless you think there should be app-specific lists for any datapoint because the data is specific to one app and would clutter the other apps."
+
+- Each data point has at most one ColdLion list and one shared add-on list used by Oracle, PopDAM, CRM, DesignFlow and PM.
+- **Exception:** an app may keep its own list only for data that is specific to that app and would clutter the others.
+- A new feature reuses the shared list. It never starts another copy.
+
+**Confirmed, Albert Hazan, chat, 2026-12-20:** "staff should still be able to pick \"General\" and \"New Development\" as the customer on an RFQ. i guess i was wrong. some applications need their own add-on tables specific to that app for certain fields"
+
+- Some apps need their own add-on table for fields or entries that matter only to that app. Example: DesignFlow keeps **General**, **New Development** and **Spirit Christmas** as RFQ customer choices. They are DesignFlow placeholders, not companies in the shared customer list.
+- The app's add-on table holds only those app-specific entries and fields. Anything another app also uses still lives in the shared list.
