@@ -14,16 +14,13 @@ ClickUp workspace:
 https://mcp.clickup.com/mcp
 ```
 
-The setup record is stored in 1Password:
+Account username: `hello@popcre.com` (official server uses OAuth 2.1 with PKCE;
+no API key or personal token is supported). Non-secret setup facts live here
+rather than in 1Password (owner ruling 2026-12-21: 1Password is for credentials
+only).
 
-```text
-vault: vibe_coding
-item: ClickUp MCP Server - official remote setup
-```
-
-The official server uses OAuth 2.1 with PKCE. ClickUp does not support
-authenticating the official MCP server with a personal API key or static access
-token.
+Note from 2026-06-30: headless Codex OAuth login hit a ClickUp reCAPTCHA image
+challenge; complete authorization from an interactive supported MCP client.
 
 ## Current Codex Setup
 
@@ -94,8 +91,8 @@ su - ai -c 'codex mcp list'
 Expected enabled servers:
 
 - `clickup` — official remote ClickUp MCP, OAuth.
-- `1password` — `@u2giants/1password-mcp`; use for stored credentials and
-  setup notes.
+- `1password` — `@u2giants/1password-mcp`; use for stored credentials only
+  (owner ruling 2026-12-21 — never non-secret setup notes or files).
 - `playwright` — browser automation MCP.
 - `devops-mcp` — server/host/Docker/system operations; discover hidden
   operations with `tool_search` first.
