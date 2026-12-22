@@ -4,6 +4,8 @@ The complete document index is [`docs/INDEX.md`](docs/INDEX.md), generated from 
 
 This file is a router: it routes, it does not contain. Tables, identifiers, env vars and deploy detail live in [`docs/agents-reference.md`](docs/agents-reference.md). `shared-db/` is a read-only synced mirror of `u2giants/shared-db` — never edit it here.
 
+**Ask staff only in a shared group chat (owner rule, 2026-12-22).** An AI never messages a staff member privately. It asks in the Teams group with that person, Albert and Albert's Claude, named `<Name>+Claude+Albert`. This grants no permission to send. [Full rule](https://github.com/popcre/shared-db/blob/main/docs/business-rules/company-operations-and-systems-of-record.md#ops-10-ai-asks-staff-only-in-a-shared-group-chat).
+
 ## Project summary
 
 `poppim-web` is the **PIM (product/project management) frontend** for POP Creations — a React + Vite + TypeScript SPA that is the human UI for the product-development pipeline, replacing the ClickUp board. **Users:** internal staff (designers, sales, licensing, management). It stores **no data of its own**; every read/write goes through the **shared Supabase.com backend** at `https://qsllyeztdwjgirsysgai.supabase.co` (shared schema repo: `u2giants/shared-db`). Sibling frontends: `popcrm-web` (CRM), `popdam-web` (DAM). **Live:** `https://pm.designflow.app` (aliases `pm-dev`, `pm-ci`).
