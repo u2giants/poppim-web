@@ -147,13 +147,13 @@ This matches how `pm_saved_view` already worked before this feature; tightening 
 Future sessions should:
 Treat view isolation as client-enforced until verified in `shared-db`. If true row-level security is needed later, add it in canonical `u2giants/shared-db` — don't assume it exists today.
 
-### Inline field edits are optimistic and fail silently
+### Inline field edits are optimistic and restore the old value on failure
 What changed:
-Editable fields in `TaskDetailModal` keep a `local` override object layered over the `task` prop; `applyLocal` updates state then calls `updateProduct` (`collab.ts`), reverting the override on error with no toast.
+Editable fields in the product detail window keep a `local` override layered over the `task` prop. `useProductFieldMutation` applies the edit at once, then calls `updateProduct` (`collab.ts`). If the save fails it restores the previous value and shows "The product change could not be saved. The previous value was restored." (since 2026-07-27; before that the revert was silent).
 Why:
 Matches the existing drag-to-stage / checklist optimistic pattern.
 Future sessions should:
-If a "field didn't save" bug is reported, check Supabase write/RLS permissions and the network response — the UI gives no error signal, so a silent revert (value snaps back) is the symptom.
+If a "field didn't save" bug is reported, ask whether that message appeared, then check Supabase write/RLS permissions, whether someone else saved the product first (`updated_at` mismatch, checked for fields kept in `metadata`), and the network response. A value that snaps back with no message is not expected.
 
 ### PM operating records are Supabase tables, not local UI state
 What changed:
