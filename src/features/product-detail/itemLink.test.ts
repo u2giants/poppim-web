@@ -74,4 +74,14 @@ describe('canonical item link', () => {
     expect(calls).toContainEqual({ method: 'limit', args: [21] })
     expect(itemLabel(item)).not.toEqual(itemLabel({ ...item, company_code: 'C2', division_code: 'D2' }))
   })
+  it('leaves retired items out, but finds one by its exact number and marks it', async () => {
+    const calls: QueryCall[] = []
+    mocks.api
+      .mockReturnValueOnce(schemaDouble({ pim_item_picker: { data: [], error: null } }, { pim_item_picker: calls }))
+      .mockReturnValueOnce(schemaDouble({ pim_item_picker: { data: [{ ...item, is_current: false }], error: null } }))
+    const found = await searchCanonicalItems('same')
+    expect(calls).toContainEqual({ method: 'not', args: ['is_current', 'is', false] })
+    expect(itemLabel(found.items[0])).toContain('retired')
+    expect(itemLabel({ ...item, is_current: null })).not.toContain('retired')
+  })
 })
