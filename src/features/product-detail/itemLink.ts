@@ -9,14 +9,16 @@ export interface CanonicalItem {
   company_code: string | null
   division_code: string | null
   source_system: string
+  /** False for a retired or old-division item; null or absent means current. */
+  is_current?: boolean | null
   source_id: string
 }
 
-const FIELDS = 'item_id,item_number,description,company_code,division_code,source_system,source_id'
+const FIELDS = 'item_id,item_number,description,company_code,division_code,source_system,source_id,is_current'
 const PAGE_SIZE = 20
 
 export async function searchCanonicalItems(search: string, after?: string) {
-  let query = dynamicApi().from('pim_item_picker').select(FIELDS)
+  let query = dynamicApi().from('pim_item_picker').select(FIELDS).not('is_current', 'is', false)
     .order('item_id', { ascending: true }).limit(PAGE_SIZE + 1)
   const term = search.trim()
   // PostgREST rewrites '*' to '%' before SQL sees it, so '\*' would mean a literal '%'.
@@ -29,6 +31,12 @@ export async function searchCanonicalItems(search: string, after?: string) {
   }
   if (after) query = query.gt('item_id', after)
   const rows = unwrap<CanonicalItem[]>(await query)
+  // A retired item's exact number still finds it, marked, instead of "not found".
+  if (rows.length === 0 && !after && /^[A-Za-z0-9-]+$/.test(term)) {
+    const retired = unwrap<CanonicalItem[]>(await dynamicApi().from('pim_item_picker').select(FIELDS)
+      .eq('item_number', term.toUpperCase()).order('item_id', { ascending: true }).limit(PAGE_SIZE))
+    return { items: retired, next: null }
+  }
   const items = rows.slice(0, PAGE_SIZE)
   return { items, next: rows.length > PAGE_SIZE ? items.at(-1)!.item_id : null }
 }
@@ -56,7 +64,7 @@ export async function saveProductItemLink(productId: string, itemId: string | nu
 }
 
 export function itemLabel(item: CanonicalItem) {
-  return `${item.item_number ?? 'No item number'} · ${item.company_code ?? 'Unknown company'} / ${item.division_code ?? 'Unknown division'}`
+  return `${item.item_number ?? 'No item number'} · ${item.company_code ?? 'Unknown company'} / ${item.division_code ?? 'Unknown division'}${item.is_current === false ? ' · retired' : ''}`
 }
 
 /** Many product names start with their item number, e.g. "VSE62DCJG01 DC Comics canvas". */
@@ -70,7 +78,7 @@ export async function suggestItemsForName(name: string | null | undefined): Prom
   const itemNumber = itemNumberFromName(name)
   if (!itemNumber) return []
   return unwrap<CanonicalItem[]>(await dynamicApi().from('pim_item_picker').select(FIELDS)
-    .eq('item_number', itemNumber).order('item_id', { ascending: true }).limit(PAGE_SIZE))
+    .eq('item_number', itemNumber).not('is_current', 'is', false).order('item_id', { ascending: true }).limit(PAGE_SIZE))
 }
 
 export interface LinkQueueRow {
@@ -92,7 +100,7 @@ export async function fetchLinkQueue(after?: string) {
   const page = rows.slice(0, QUEUE_PAGE_SIZE)
   const numbers = [...new Set(page.map((row) => itemNumberFromName(row.name)).filter((n): n is string => !!n))]
   const items = numbers.length ? unwrap<CanonicalItem[]>(await dynamicApi().from('pim_item_picker')
-    .select(FIELDS).in('item_number', numbers)) : []
+    .select(FIELDS).in('item_number', numbers).not('is_current', 'is', false)) : []
   return {
     rows: page.map((row) => ({ ...row, suggestions: items.filter((item) => item.item_number === itemNumberFromName(row.name)) }))
       .filter((row) => row.suggestions.length > 0),
