@@ -1,5 +1,5 @@
 ---
-summary: Intentional quirks and do-not-fix decisions: Supabase role, shadcn style, shrink-0 cards, thumbnails, hard departments, saved views, orderindex, customers.
+summary: Intentional quirks and do-not-fix decisions: Supabase role, shadcn style, board card wrapper, thumbnails, hard departments, saved views, orderindex, customers.
 kind: living
 status: current
 read-when: behavior looks wrong, duplicated or surprising before changing it
@@ -30,10 +30,10 @@ Do not change because: reverting to Base UI breaks every `asChild` usage and div
 `src/lib/supabase.ts` creates the browser client with `persistSession`, `autoRefreshToken`, and `detectSessionInUrl`. Microsoft sign-in goes through `supabase.auth.signInWithOAuth({ provider: 'azure' })`, and `src/auth/auth.tsx` resolves the app profile through `api.current_user_profile`.
 Do not reintroduce an app-owned token store or a legacy backend SSO URL. Supabase Auth owns the session lifecycle.
 
-### `PimTaskCard` needs `shrink-0`
-Looks like: a stray `shrink-0` on the card.
-Actually: cards are flex children in a fixed-height column; without `shrink-0` they get squeezed by flex-shrink to ~2px and the column won't scroll.
-Why/Do not change: removing it collapses every card (this exact bug shipped once — see `docs/critical-incidents.md`).
+### The board card needs its `DraggableCard` wrapper
+Looks like: `DraggableCard` in `src/features/pipeline/PipelinePage.tsx` wraps `PimTaskCard` in a plain `<div>` that only carries drag props.
+Actually: the wrapper is the flex child of the fixed-height, scrolling column. It has no `overflow-hidden`, so it keeps its content's height. `PimTaskCard` has `overflow-hidden`; as a direct flex child it would be squeezed by flex-shrink and the column would not scroll.
+Do not change: if a card is ever placed directly in the column, or the wrapper gains `overflow-hidden`, give that flex child `shrink-0`. The card itself has no `shrink-0` today and does not need one. This bug shipped once, before the wrapper existed (see `docs/critical-incidents.md`).
 
 ### `cover_url` points at Spaces originals; thumbnails are derived
 Looks like: the frontend only reads `product.cover_url`, but cards show a smaller thumbnail.
