@@ -21,6 +21,7 @@ export interface DynamicQuery extends PromiseLike<DynamicResult> {
   gt(column: string, value: unknown): DynamicQuery
   ilike(column: string, pattern: string): DynamicQuery
   neq(column: string, value: unknown): DynamicQuery
+  not(column: string, operator: string, value: unknown): DynamicQuery
   in(column: string, values: readonly unknown[]): DynamicQuery
   is(column: string, value: unknown): DynamicQuery
   or(filters: string, options?: Record<string, unknown>): DynamicQuery
