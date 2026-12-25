@@ -24,6 +24,9 @@ on:
       - '.cursorignore'
       - '.dockerignore'
       - 'LICENSE'
+      # Automatic copy of popcre/shared-db; no app code reads it. A push that also
+      # changes app files still deploys.
+      - 'shared-db/**'
 
 # Newer commit on the same branch cancels an in-flight run (§27).
 concurrency:
