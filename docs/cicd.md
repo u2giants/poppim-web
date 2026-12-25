@@ -86,7 +86,7 @@ AI/operators **may** change in Coolify directly: the service's domain binding, r
 
 ## Docs-only + speed (§27/§29)
 - `concurrency: cancel-in-progress` — a newer commit cancels an in-flight run.
-- `paths-ignore` skips the production build for docs-only changes (`**/*.md`, `docs/**`, ignore files). Narrow on purpose — never skips runtime-relevant files.
+- `paths-ignore` skips the production build for docs-only changes (`**/*.md`, `docs/**`, ignore files) and for automatic copies of the shared database repository (`shared-db/**`). A push that also changes app files still deploys, so the live version can be older than the newest commit on `main`. Narrow on purpose — never skips runtime-relevant files.
 - Docker layer caching via `type=gha`.
 
 ## §QUIRK-1 — Coolify service vs application (deploy endpoint)
