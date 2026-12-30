@@ -165,7 +165,7 @@ inspected:
 - Representative open tasks/cards:
   - `8687bymye` — Sonic canvas, `Licensing Management`.
   - `8689emd23` — Diecut Acrylic Clocks, `Sourcing/Sampling Projects`.
-  - `8688ckee4` — Stitch/Spiderman cotton rope basket, `New Prod Development`.
+  - `8688ckee4` — DY/LS/MV/SP cotton rope basket, `New Prod Development`.
   - `868gj2u0h` — Burlington/Kim illustrations, `Edge Generic`.
   - `868hjptjf` — Hobby Lobby/LaTasha/Fall, `Edge Generic`.
   - `86892rzhm` — Star Wars Hexagon Bin, `New Prod Development`.
