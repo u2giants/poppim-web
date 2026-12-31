@@ -5,6 +5,7 @@ import { AppShell } from '@/components/AppShell'
 import { LoginPage } from '@/pages/LoginPage'
 const ControlRoomPage = lazy(() => import('@/features/control-room/ControlRoomPage').then((module) => ({ default: module.ControlRoomPage })))
 const PipelinePage = lazy(() => import('@/features/pipeline/PipelinePage').then((module) => ({ default: module.PipelinePage })))
+const LicensedListsPage = lazy(() => import('@/features/lists/LicensedListsPage').then((module) => ({ default: module.LicensedListsPage })))
 const ProjectsPage = lazy(() => import('@/features/projects/ProjectsPage').then((module) => ({ default: module.ProjectsPage })))
 const DesignLibraryPage = lazy(() => import('@/features/designs/DesignLibraryPage').then((module) => ({ default: module.DesignLibraryPage })))
 const DesignCollectionsPage = lazy(() => import('@/features/designs/DesignCollectionsPage').then((module) => ({ default: module.DesignCollectionsPage })))
@@ -31,6 +32,7 @@ function ActiveScreen() {
   switch (screen) {
     case 'home':     return <ControlRoomPage />
     case 'pipeline': return <PipelinePage />
+    case 'lists':    return <LicensedListsPage />
     case 'projects': return <ProjectsPage />
     case 'designs':  return <DesignLibraryPage />
     case 'collections': return <DesignCollectionsPage />

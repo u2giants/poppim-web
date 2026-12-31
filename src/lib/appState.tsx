@@ -4,6 +4,7 @@ import type { BusinessUnit } from '@/domain/products/types'
 export type Screen =
   | 'home'
   | 'pipeline'
+  | 'lists'
   | 'projects'
   | 'designs'
   | 'collections'

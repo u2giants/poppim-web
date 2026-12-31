@@ -11,6 +11,7 @@ import { reportOptionalDataError, reportUiError } from '@/lib/uiError'
 const NAV_ITEMS: { screen: Screen; icon: typeof CheckSquare; label: string }[] = [
   { screen: 'home', icon: Gauge, label: 'Control room' },
   { screen: 'pipeline', icon: CheckSquare, label: 'Product pipeline' },
+  { screen: 'lists', icon: List, label: 'Licensed lists' },
   { screen: 'projects', icon: Briefcase, label: 'Projects / offers' },
   { screen: 'designs', icon: Images, label: 'Design library' },
   { screen: 'collections', icon: Layers3, label: 'Design collections' },
